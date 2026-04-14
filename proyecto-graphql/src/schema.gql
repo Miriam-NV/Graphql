@@ -1,0 +1,37 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateProductInput {
+  description: String!
+  inStock: Boolean! = true
+  name: String!
+  price: Float!
+}
+
+type Mutation {
+  createProduct(input: CreateProductInput!): Product!
+  removeProduct(id: ID!): Boolean!
+  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+}
+
+type Product {
+  description: String!
+  id: ID!
+  inStock: Boolean!
+  name: String!
+  price: Float!
+}
+
+type Query {
+  product(id: ID!): Product!
+  products: [Product!]!
+  productsByName(name: String!): [Product!]!
+}
+
+input UpdateProductInput {
+  description: String
+  inStock: Boolean = true
+  name: String
+  price: Float
+}
